@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>像素机甲对战 · Pixel Mecha Battle</title>
+<style>
+  :root{
+    --bg:#0e0f1a; --panel:#171a2b; --line:#2a2f4d;
+    --p1:#ff5a4a; --p1d:#7a2418; --p2:#4a9bff; --p2d:#18387a; --txt:#e8ecf5;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:radial-gradient(circle at 50% 0,#1a1d33,#070810 70%);
+    color:var(--txt);font-family:"Courier New",monospace;overflow:hidden;user-select:none}
+  #wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+  h1{margin:0;font-size:18px;letter-spacing:4px;color:#ffd86b;text-shadow:2px 2px 0 #000}
+  #stage{position:relative;width:960px;height:540px;background:#000;
+    box-shadow:0 0 0 4px #2a2f4d, 0 0 40px #000;}
+  canvas{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
+  /* HUD */
+  #hud{position:absolute;inset:0;pointer-events:none}
+  .bar{position:absolute;top:14px;width:300px;height:22px;background:#000;border:3px solid #2a2f4d}
+  #p1bar{left:16px}.bar .fill{height:100%;width:100%;transition:width .12s linear}
+  #p1bar .fill{background:linear-gradient(180deg,#ff8a7a,#c23425)}
+  #p2bar{right:16px}
+  #p2bar .fill{background:linear-gradient(180deg,#7ab0ff,#2159c2);margin-left:auto}
+  .name{position:absolute;top:40px;font-size:13px;letter-spacing:2px;text-shadow:1px 1px 0 #000}
+  #p1name{left:18px;color:var(--p1)}#p2name{right:18px;color:var(--p2)}
+  #hp1txt{position:absolute;top:16px;left:24px;font-size:14px;font-weight:bold;text-shadow:1px 1px 0 #000}
+  #hp2txt{position:absolute;top:16px;right:24px;font-size:14px;font-weight:bold;text-shadow:1px 1px 0 #000}
+  #timer{position:absolute;top:14px;left:50%;transform:translateX(-50%);font-size:22px;
+    background:#000;border:3px solid #2a2f4d;padding:0 12px;color:#ffd86b}
+  #hint{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:11px;color:#9aa3c7;letter-spacing:1px}
+  /* Overlays */
+  .overlay{position:absolute;inset:0;background:rgba(5,6,12,.82);display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:14px;pointer-events:auto}
+  .overlay.hidden{display:none}
+  .overlay h2{font-size:34px;letter-spacing:6px;margin:0;color:#ffd86b;text-shadow:3px 3px 0 #000}
+  .overlay p{margin:2px 0;font-size:13px;color:#cfd6ee;max-width:560px;text-align:center;line-height:1.7}
+  .cols{display:flex;gap:30px;margin-top:6px}
+  .key{display:inline-block;min-width:20px;padding:2px 6px;background:#2a2f4d;border:2px solid #4a5180;
+    border-bottom-width:3px;margin:0 2px;font-size:12px;color:#fff}
+  button{font-family:inherit;cursor:pointer;background:#ffd86b;color:#1a1d33;border:none;
+    padding:10px 22px;font-size:14px;letter-spacing:3px;font-weight:bold;margin-top:6px;
+    box-shadow:0 4px 0 #a8862f}
+  button:hover{background:#ffe38a}
+  #modeBtn{position:absolute;top:58px;left:50%;transform:translateX(-50%);pointer-events:auto;
+    background:#171a2b;color:#cfd6ee;border:2px solid #4a5180;padding:4px 12px;font-size:11px;letter-spacing:1px;box-shadow:none}
+  #modeBtn:hover{background:#23274a}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <h1>★ 像素机甲对战 PIXEL MECHA BATTLE ★</h1>
+  <div id="stage">
+    <canvas id="game" width="320" height="180"></canvas>
+    <div id="hud">
+      <div id="p1bar" class="bar"><div class="fill"></div></div>
+      <div id="p2bar" class="bar"><div class="fill"></div></div>
+      <div id="p1name" class="name">P1 赤焰</div>
+      <div id="p2name" class="name">P2 苍蓝</div>
+      <div id="hp1txt">100</div>
+      <div id="hp2txt">100</div>
+      <div id="timer">99</div>
+      <button id="modeBtn">模式：人机 (按 T 切换)</button>
+      <div id="hint">P1: A/D 移动 · W 跳跃 · F 攻击 · G 防御 ｜ P2: ←/→ 移动 · ↑ 跳跃 · K 攻击 · L 防御 ｜ R 重开</div>
+    </div>
+
+    <div id="startScreen" class="overlay">
+      <h2>像素机甲对战</h2>
+      <p>两台复古像素机甲在废墟竞技场展开对决。先将对方血量打至 0 者获胜，或在计时结束时血量更高者获胜。</p>
+      <div class="cols">
+        <div>
+          <p><b style="color:var(--p1)">P1 赤焰</b></p>
+          <p><span class="key">A</span><span class="key">D</span> 移动 <span class="key">W</span> 跳跃</p>
+          <p><span class="key">F</span> 攻击 <span class="key">G</span> 防御</p>
+        </div>
+        <div>
+          <p><b style="color:var(--p2)">P2 苍蓝</b></p>
+          <p><span class="key">←</span><span class="key">→</span> 移动 <span class="key">↑</span> 跳跃</p>
+          <p><span class="key">K</span> 攻击 <span class="key">L</span> 防御</p>
+        </div>
+      </div>
+      <p style="color:#9aa3c7">防御可减免 75% 伤害并击退更少，但无法移动。按 <span class="key">T</span> 切换 人机/双人 模式。</p>
+      <button id="startBtn">开 始 对 战</button>
+    </div>
+
+    <div id="endScreen" class="overlay hidden">
+      <h2 id="endTitle">P1 获胜！</h2>
+      <p id="endSub"></p>
+      <button id="restartBtn">再 来 一 局 (R)</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+"use strict";
+
+/* ============================================================
+   常量与配置
+============================================================ */
+const VIEW_W = 320, VIEW_H = 180;
+const GROUND_Y = 150;          // 地面顶部 y 坐标
+const GRAVITY = 0.45;
+const MOVE_SPEED = 1.05;
+const JUMP_V = -5.6;
+const MECH_W = 12;             // 碰撞宽度
+const MECH_H = 20;             // 碰撞高度
+const MAX_HP = 100;
+const ATTACK_DMG = 9;
+const DEFEND_MULT = 0.25;      // 防御时伤害倍率
+const ATTACK_RANGE = 20;       // 攻击命中判定前方距离
+const ATTACK_LEN = 22;         // 攻击状态总帧数
+const ATTACK_ACTIVE_LO = 13;   // 命中判定帧区间 [LO, HI] (attackTimer 从 22 倒数)
+const ATTACK_ACTIVE_HI = 18;
+const ATTACK_CD = 26;          // 攻击冷却
+const HIT_LEN = 12;            // 受击硬直
+const ROUND_TIME = 99;         // 回合秒数
+
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+ctx.imageSmoothingEnabled = false;
+
+/* ============================================================
+   输入
+============================================================ */
+const keys = {};
+addEventListener("keydown", e => {
+  keys[e.code] = true;
+  if (["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space"].includes(e.code)) e.preventDefault();
+  if (e.code === "Enter") tryStart();
+  if (e.code === "KeyR") resetRound();
+  if (e.code === "KeyT") toggleMode();
+});
+addEventListener("keyup", e => { keys[e.code] = false; });
+
+function readP1(){
+  return {
+    left: keys["KeyA"], right: keys["KeyD"], jump: keys["KeyW"],
+    attack: keys["KeyF"], defend: keys["KeyG"]
+  };
+}
+function readP2(){
+  return {
+    left: keys["ArrowLeft"], right: keys["ArrowRight"], jump: keys["ArrowUp"],
+    attack: keys["KeyK"], defend: keys["KeyL"]
+  };
+}
+
+/* ============================================================
+   简易音效 (WebAudio)
+============================================================ */
+let actx = null;
+function beep(freq, dur, type="square", vol=0.05){
+  try{
+    if(!actx) actx = new (window.AudioContext||window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = type; o.frequency.value = freq;
+    g.gain.value = vol;
+    o.connect(g); g.connect(actx.destination);
+    o.start();
+    g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + dur);
+    o.stop(actx.currentTime + dur);
+  }catch(e){}
+}
+const sfx = {
+  attack: ()=>beep(520,0.08,"square",0.04),
+  hit:    ()=>beep(140,0.12,"sawtooth",0.06),
+  block:  ()=>beep(300,0.06,"square",0.04),
+  jump:   ()=>beep(660,0.07,"square",0.03),
+  win:    ()=>{ beep(660,0.1,"square",0.05); setTimeout(()=>beep(880,0.16,"square",0.05),110); }
+};
+
+/* ============================================================
+   像素绘制工具
+============================================================ */
+function px(x,y,w,h,color){ ctx.fillStyle=color; ctx.fillRect(x|0,y|0,w|0,h|0); }
+
+/* 机甲精灵绘制。origin 位于脚下中心，朝右为默认朝向。 */
+function drawMech(m){
+  const x = m.x|0, y = m.y|0; // y = 脚底
+  // 阴影
+  ctx.fillStyle="rgba(0,0,0,0.35)";
+  ctx.beginPath(); ctx.ellipse(x, GROUND_Y+2, 9, 2.5, 0, 0, Math.PI*2); ctx.fill();
+
+  ctx.save();
+  ctx.translate(x, y);
+  if (m.facing < 0) ctx.scale(-1, 1);
+
+  const P = m.palette;
+  const bob = (m.state==="idle") ? Math.round(Math.sin(m.anim*0.12)*0.6) : 0;
+  const walk = m.state==="walk";
+  const legSwing = walk ? Math.round(Math.sin(m.anim*0.4)*2) : 0;
+
+  // 受击闪白
+  const flash = m.state==="hit" && (m.anim&1);
+  const cA = flash ? "#ffffff" : P.primary;
+  const cD = flash ? "#ffffff" : P.dark;
+  const cL = flash ? "#ffffff" : P.light;
+  const cV = flash ? "#ffffff" : P.visor;
+
+  // 腿 (后/前)
+  px(-4, -6+legSwing, 3, 6, cD);          // 后腿
+  px(1, -6-legSwing, 3, 6, cA);           // 前腿
+  // 脚
+  px(-5, -1+legSwing, 4, 1, cD);
+  px(1, -1-legSwing, 4, 1, cA);
+
+  // 躯干
+  px(-5, -16+bob, 10, 10, cA);
+  px(-5, -16+bob, 10, 1, cL);             // 顶高光
+  px(-5, -7+bob, 10, 1, cD);              // 底阴影
+  // 胸口驾驶舱
+  px(-2, -13+bob, 4, 3, "#0a0c16");
+  px(-2, -13+bob, 4, 1, cV);
+
+  // 头
+  px(-3, -20+bob, 6, 4, cA);
+  px(-3, -20+bob, 6, 1, cL);
+  px(-2, -18+bob, 4, 1, cV);              // 面甲视窗
+  px(2, -22+bob, 1, 2, cD);               // 天线
+  px(2, -23+bob, 1, 1, cL);
+
+  // 后臂
+  px(-7, -15+bob, 2, 6, cD);
+
+  // 前臂 / 武器 / 盾牌 (随状态)
+  if (m.state==="attack"){
+    // 手臂前伸 + 能量刃
+    px(4, -13+bob, 3, 3, cA);
+    px(6, -12+bob, 6, 1, cD);
+    px(11, -14+bob, 2, 5, cV);            // 能量刃
+    px(12, -15+bob, 4, 7, cL);
+    px(15, -13+bob, 1, 3, "#ffffff");
+  } else if (m.state==="defend"){
+    // 举起盾牌
+    px(4, -16+bob, 2, 7, cA);
+    px(6, -18+bob, 5, 11, cL);            // 盾面
+    px(6, -18+bob, 5, 1, "#ffffff");
+    px(6, -8+bob, 5, 1, cD);
+    px(7, -15+bob, 3, 1, cD);
+    px(7, -11+bob, 3, 1, cD);
+  } else if (m.state==="hit"){
+    px(4, -14+bob, 2, 4, cD);             // 手臂后缩
+  } else {
+    px(4, -15+bob, 2, 6, cA);
+    px(4, -10+bob, 2, 1, cD);
+  }
+
+  ctx.restore();
+}
+
+/* ============================================================
+   场景绘制
+============================================================ */
+function drawBG(t){
+  // 天空渐变
+  const g = ctx.createLinearGradient(0,0,0,GROUND_Y);
+  g.addColorStop(0,"#241a3d"); g.addColorStop(0.6,"#3a2a5c"); g.addColorStop(1,"#7a4a5a");
+  ctx.fillStyle = g; ctx.fillRect(0,0,VIEW_W,GROUND_Y);
+  // 月亮
+  px(250, 24, 14, 12, "#f4e7c0"); px(248,26,2,8,"#3a2a5c");
+  // 星星
+  for (let i=0;i<24;i++){
+    const sx = (i*53)%VIEW_W, sy = (i*29)%(GROUND_Y-30);
+    px(sx, sy, 1,1, (i%3===0)?"#ffffff":"#cfd6ee");
+  }
+  // 远山 (像素阶梯)
+  const hills = [[0,110,40,1],[40,104,60,2],[100,112,50,1],[150,100,70,2],[220,108,40,1],[260,102,60,2]];
+  for (const [hx,hy,hw,hd] of hills){
+    px(hx, hy, hw, GROUND_Y-hy, hd===2?"#2a2140":"#33284e");
+    px(hx, hy, hw, 1, hd===2?"#463566":"#4a3a66");
+  }
+  // 近景废墟剪影
+  px(20, GROUND_Y-18, 14, 18, "#15122a");
+  px(24, GROUND_Y-24, 6, 6, "#15122a");
+  px(280, GROUND_Y-22, 18, 22, "#15122a");
+  px(286, GROUND_Y-30, 6, 8, "#15122a");
+  // 地面
+  px(0, GROUND_Y, VIEW_W, VIEW_H-GROUND_Y, "#3a2f24");
+  px(0, GROUND_Y, VIEW_W, 2, "#5a4a36");
+  // 地砖纹理
+  for (let x=0;x<VIEW_W;x+=16) px(x, GROUND_Y+8, 8, 1, "#2e251c");
+  for (let x=8;x<VIEW_W;x+=16) px(x, GROUND_Y+18, 8, 1, "#2e251c");
+}
+
+/* 攻击挥砍特效 */
+function drawSlash(m){
+  if (m.state!=="attack") return;
+  const f = m.attackTimer;
+  if (f<ATTACK_ACTIVE_LO || f>ATTACK_ACTIVE_HI) return;
+  const x = m.x + m.facing*14, y = m.y - 12;
+  ctx.save();
+  ctx.translate(x,y);
+  if (m.facing<0) ctx.scale(-1,1);
+  ctx.globalAlpha = 0.8;
+  px(0,-2,10,1,"#ffffff");
+  px(2,0,8,1,m.palette.visor);
+  px(4,2,6,1,"#ffffff");
+  ctx.restore();
+  ctx.globalAlpha = 1;
+}
+
+/* ============================================================
+   实体
+============================================================ */
+function makeMech(x, facing, palette, name){
+  return {
+    name, x, y: GROUND_Y, vx:0, vy:0, facing,
+    hp: MAX_HP, state:"idle", anim:0,
+    attackTimer:0, attackCD:0, hasHit:false,
+    hitTimer:0, onGround:true, palette
+  };
+}
+
+const PAL_P1 = {primary:"#e04633", dark:"#7a2418", light:"#ff9a86", visor:"#ffe066"};
+const PAL_P2 = {primary:"#3a7de0", dark:"#18387a", light:"#8ab4ff", visor:"#66ffe0"};
+
+let p1, p2, roundActive, timeLeft, aiEnabled, winner, tickAcc;
+
+function resetRound(){
+  p1 = makeMech(80, 1, PAL_P1, "赤焰");
+  p2 = makeMech(240, -1, PAL_P2, "苍蓝");
+  roundActive = false;
+  timeLeft = ROUND_TIME;
+  winner = null;
+  tickAcc = 0;
+  hide("endScreen");
+  show("startScreen");
+  updateHUD();
+}
+
+/* ============================================================
+   游戏逻辑：更新一台机甲
+============================================================ */
+function updateMech(m, input, foe){
+  m.anim++;
+  if (m.attackCD>0) m.attackCD--;
+  if (m.hitTimer>0){ m.hitTimer--; }
+
+  const canAct = m.state!=="hit" && m.state!=="dead" && m.hitTimer===0;
+
+  // 状态结束处理
+  if (m.state==="attack"){
+    m.attackTimer--;
+    if (m.attackTimer<=0){ m.state="idle"; m.hasHit=false; }
+  }
+  if (m.state==="hit" && m.hitTimer===0) m.state="idle";
+
+  // 重力
+  m.vy += GRAVITY;
+  m.x += m.vx;
+  m.y += m.vy;
+
+  // 地面
+  if (m.y >= GROUND_Y){ m.y = GROUND_Y; m.vy=0; m.onGround=true; }
+  else m.onGround=false;
+
+  // 摩擦
+  m.vx *= 0.78;
+  if (Math.abs(m.vx)<0.05) m.vx=0;
+
+  // 水平移动 (非攻击/受击/防御硬直时)
+  const moveLocked = m.state==="attack" || m.state==="hit" || m.state==="defend";
+  if (canAct && !moveLocked){
+    if (input.left){ m.vx = -MOVE_SPEED; m.facing=-1; }
+    else if (input.right){ m.vx = MOVE_SPEED; m.facing=1; }
+  }
+  // 跳跃
+  if (canAct && input.jump && m.onGround && m.state!=="defend"){
+    m.vy = JUMP_V; m.onGround=false; sfx.jump();
+  }
+
+  // 防御 (按住，地面，非攻击/受击)
+  if (canAct && input.defend && m.onGround && m.state!=="attack"){
+    m.state="defend"; m.vx*=0.3;
+  } else if (m.state==="defend" && (!input.defend || !m.onGround)){
+    m.state="idle";
+  }
+
+  // 攻击
+  if (canAct && input.attack && m.attackCD===0 && m.state!=="defend"){
+    m.state="attack"; m.attackTimer=ATTACK_LEN; m.attackCD=ATTACK_CD; m.hasHit=false; sfx.attack();
+  }
+
+  // 自动朝向对手 (移动中不覆盖由移动设置的朝向)
+  if (m.state!=="walk" || (!input.left && !input.right)){
+    m.facing = (foe.x >= m.x) ? 1 : -1;
+  }
+
+  // 攻击命中判定
+  if (m.state==="attack" && !m.hasHit &&
+      m.attackTimer>=ATTACK_ACTIVE_LO && m.attackTimer<=ATTACK_ACTIVE_HI){
+    resolveHit(m, foe);
+  }
+
+  // 边界
+  m.x = Math.max(8, Math.min(VIEW_W-8, m.x));
+
+  // 动画状态：walk/idle/jump
+  if (m.state==="idle" || m.state==="walk"){
+    if (!m.onGround) m.state="jump";
+    else if (Math.abs(m.vx)>0.2) m.state="walk";
+    else m.state="idle";
+  }
+
+  // 死亡
+  if (m.hp<=0){ m.hp=0; m.state="dead"; }
+}
+
+function resolveHit(attacker, defender){
+  if (defender.state==="dead") return;
+  const ax = attacker.x + attacker.facing * (MECH_W/2);
+  const reach = ATTACK_RANGE;
+  const inFront = attacker.facing>0
+    ? (defender.x - MECH_W/2 <= ax + reach && defender.x > attacker.x - 4)
+    : (defender.x + MECH_W/2 >= ax - reach && defender.x < attacker.x + 4);
+  const dx = Math.abs(defender.x - attacker.x);
+  const verticalOk = Math.abs(defender.y - attacker.y) < 26;
+  if (inFront && dx < MECH_W/2 + reach + 2 && verticalOk){
+    attacker.hasHit = true;
+    let dmg = ATTACK_DMG;
+    let kb = 2.4;
+    if (defender.state==="defend"){
+      dmg = Math.round(ATTACK_DMG * DEFEND_MULT);
+      kb = 0.8;
+      sfx.block();
+      // 防御者略微后退
+      defender.vx = attacker.facing * kb;
+    } else {
+      sfx.hit();
+      defender.state="hit"; defender.hitTimer=HIT_LEN;
+      defender.vx = attacker.facing * kb;
+      defender.vy = -1.6;
+    }
+    defender.hp = Math.max(0, defender.hp - dmg);
+    spawnHitSpark(defender.x - attacker.facing*4, defender.y - 12, attacker.palette.visor);
+  }
+}
+
+/* 机体间不重叠 */
+function separate(a, b){
+  const minDist = MECH_W;
+  const d = b.x - a.x;
+  const ad = Math.abs(d);
+  if (ad < minDist && ad > 0.001){
+    const push = (minDist - ad)/2;
+    const dir = d>0?1:-1;
+    a.x -= dir*push; b.x += dir*push;
+  }
+}
+
+/* 命中粒子 */
+const sparks = [];
+function spawnHitSpark(x,y,color){
+  for (let i=0;i<7;i++){
+    sparks.push({x, y, vx:(Math.random()*2-1)*1.8, vy:(Math.random()*2-1.4)*1.6, life:10+Math.random()*6, color});
+  }
+}
+function updateSparks(){
+  for (let i=sparks.length-1;i>=0;i--){
+    const s = sparks[i];
+    s.x+=s.vx; s.y+=s.vy; s.vy+=0.15; s.life--;
+    if (s.life<=0) sparks.splice(i,1);
+  }
+}
+function drawSparks(){
+  for (const s of sparks){
+    px(s.x|0, s.y|0, 1, 1, s.life>5?s.color:"#ffffff");
+  }
+}
+
+/* ============================================================
+   简易 AI
+============================================================ */
+function aiInput(self, foe){
+  const inp = {left:false,right:false,jump:false,attack:false,defend:false};
+  const dist = foe.x - self.x;
+  const ad = Math.abs(dist);
+  const dir = dist>0?1:-1;
+  const face = self.facing;
+
+  // 对方正在攻击且很近 → 防御
+  if (foe.state==="attack" && ad < ATTACK_RANGE+10 && Math.random()<0.5){
+    inp.defend = true;
+    return inp;
+  }
+  // 贴近且面向对手 → 攻击
+  if (ad < ATTACK_RANGE+2 && dir===face && self.attackCD===0 && Math.random()<0.35){
+    inp.attack = true;
+    return inp;
+  }
+  // 距离过远 → 靠近
+  if (ad > ATTACK_RANGE){
+    if (dir>0) inp.right=true; else inp.left=true;
+    // 偶尔跳跃
+    if (self.onGround && Math.random()<0.012) inp.jump=true;
+  } else {
+    // 在攻击距离外一点点：微调站位
+    if (dir!==face){
+      if (dir>0) inp.right=true; else inp.left=true;
+    } else if (Math.random()<0.02){
+      // 偶尔后撤
+      if (dir>0) inp.left=true; else inp.right=true;
+    }
+  }
+  return inp;
+}
+
+/* ============================================================
+   主循环 (固定步长)
+============================================================ */
+let last = performance.now();
+function loop(now){
+  const dt = Math.min(50, now - last); last = now;
+  tickAcc += dt;
+  const STEP = 1000/60;
+  let guard=0;
+  while (tickAcc >= STEP && guard<5){ tickAcc -= STEP; guard++; step(); }
+  render();
+  requestAnimationFrame(loop);
+}
+
+let frameCounter=0;
+function step(){
+  if (!roundActive) return;
+  frameCounter++;
+
+  const i1 = readP1();
+  const i2 = aiEnabled ? aiInput(p2, p1) : readP2();
+
+  updateMech(p1, i1, p2);
+  updateMech(p2, i2, p1);
+  separate(p1, p2);
+  updateSparks();
+
+  // 计时器 (每秒)
+  if (frameCounter % 60 === 0){
+    timeLeft--;
+    if (timeLeft<=0){ timeLeft=0; endByTime(); }
+  }
+  // 胜负
+  if (p1.hp<=0 || p2.hp<=0) endRound();
+
+  updateHUD();
+}
+
+function render(){
+  drawBG();
+  drawSparks();
+  if (p1) drawMech(p1);
+  if (p2) drawMech(p2);
+  if (p1) drawSlash(p1);
+  if (p2) drawSlash(p2);
+}
+
+/* ============================================================
+   UI / 流程
+============================================================ */
+const $ = id => document.getElementById(id);
+function show(id){ $(id).classList.remove("hidden"); }
+function hide(id){ $(id).classList.add("hidden"); }
+
+function updateHUD(){
+  if(!p1||!p2) return;
+  $("hp1txt").textContent = p1.hp;
+  $("hp2txt").textContent = p2.hp;
+  document.querySelector("#p1bar .fill").style.width = (p1.hp/MAX_HP*100)+"%";
+  document.querySelector("#p2bar .fill").style.width = (p2.hp/MAX_HP*100)+"%";
+  $("timer").textContent = timeLeft;
+}
+
+function tryStart(){
+  if (roundActive) return;
+  hide("startScreen");
+  roundActive = true;
+  // 首次交互激活音频
+  if(!actx){ try{ actx = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} }
+}
+function endRound(){
+  if (!roundActive) return;
+  roundActive = false;
+  if (p1.hp<=0 && p2.hp<=0) winner = "平";
+  else if (p1.hp<=0) winner = "p2";
+  else winner = "p1";
+  showEnd();
+}
+function endByTime(){
+  roundActive=false;
+  if (p1.hp===p2.hp) winner="平";
+  else winner = p1.hp>p2.hp ? "p1":"p2";
+  showEnd();
+}
+function showEnd(){
+  let t, sub;
+  if (winner==="p1"){ t="P1 赤焰 获胜！"; sub="剩余血量 "+p1.hp; sfx.win(); }
+  else if (winner==="p2"){ t=(aiEnabled?"AI 苍蓝":"P2 苍蓝")+" 获胜！"; sub="剩余血量 "+p2.hp; sfx.win(); }
+  else { t="平 手！"; sub="双方血量相同"; }
+  $("endTitle").textContent = t;
+  $("endSub").textContent = sub + " ｜ 按 R 或点击按钮再来一局";
+  show("endScreen");
+}
+
+function toggleMode(){
+  aiEnabled = !aiEnabled;
+  $("modeBtn").textContent = "模式："+(aiEnabled?"人机 (按 T 切换)":"双人 (按 T 切换)");
+}
+
+/* ============================================================
+   事件绑定 & 启动
+============================================================ */
+$("startBtn").addEventListener("click", tryStart);
+$("restartBtn").addEventListener("click", ()=>{ resetRound(); roundActive=true; hide("startScreen"); });
+$("modeBtn").addEventListener("click", toggleMode);
+
+aiEnabled = true;
+resetRound();
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
