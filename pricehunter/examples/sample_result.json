@@ -1,0 +1,1654 @@
+{
+  "ok": true,
+  "query": "无线降噪耳机",
+  "provider": "demo",
+  "provider_label": "演示数据",
+  "generated_at": "2026-12-06T23:06:44+08:00",
+  "generated_at_display": "2026-12-06 23:06",
+  "elapsed_ms": 5.2,
+  "stats": {
+    "raw": 30,
+    "cleaned": 30,
+    "invalid": 0,
+    "exact_duplicates": 0,
+    "duplicates_merged": 20,
+    "groups": 10,
+    "listings": 30,
+    "platform_counts": {
+      "jd": 10,
+      "taobao": 10,
+      "pdd": 10
+    },
+    "warnings": []
+  },
+  "summary": {
+    "lowest_price": 259.0,
+    "lowest_model": "倍思 M2s Pro",
+    "highest_price": 1769.0,
+    "highest_model": "索尼 WH-1000XM5",
+    "avg_price": 842.0,
+    "median_price": 694.0,
+    "spread_pct": 583.0,
+    "total_sales": 713051,
+    "avg_discount": 27.8,
+    "best_value_model": "倍思 M2s Pro",
+    "best_value_score": 90.0,
+    "best_value_price": 259.0
+  },
+  "products": [
+    {
+      "key": "倍思 M2s Pro",
+      "title": "倍思 M2s Pro 半入耳式主动降噪耳机 长续航",
+      "model": "倍思 M2s Pro",
+      "platform": "pdd",
+      "platform_label": "拼多多",
+      "price": 259.0,
+      "highest": 299.0,
+      "original_price": 379.0,
+      "discount_pct": 31.7,
+      "sales": 156859,
+      "rating": 4.5,
+      "shop": "倍思品牌官方店",
+      "url": "https://mobile.yangkeduo.com/search_result.html?search_key=%E5%80%8D%E6%80%9D%20M2s%20Pro",
+      "offers": [
+        {
+          "platform": "pdd",
+          "platform_label": "拼多多",
+          "title": "倍思 M2s Pro 半入耳式主动降噪耳机 长续航",
+          "price": 259.0,
+          "original_price": 379.0,
+          "sales": 106410,
+          "rating": 4.5,
+          "shop": "倍思品牌官方店",
+          "url": "https://mobile.yangkeduo.com/search_result.html?search_key=%E5%80%8D%E6%80%9D%20M2s%20Pro",
+          "model": "倍思 M2s Pro",
+          "collected_at": "2026-12-06T23:06:44+08:00",
+          "is_best": true,
+          "delta_pct": 0.0
+        },
+        {
+          "platform": "taobao",
+          "platform_label": "淘宝",
+          "title": "倍思 M2s Pro 半入耳式主动降噪耳机 长续航",
+          "price": 289.0,
+          "original_price": 379.0,
+          "sales": 25567,
+          "rating": 4.5,
+          "shop": "倍思官方旗舰店",
+          "url": "https://s.taobao.com/search?q=%E5%80%8D%E6%80%9D%20M2s%20Pro",
+          "model": "倍思 M2s Pro",
+          "collected_at": "2026-12-06T23:06:44+08:00",
+          "is_best": false,
+          "delta_pct": 11.6
+        },
+        {
+          "platform": "jd",
+          "platform_label": "京东",
+          "title": "倍思 M2s Pro 半入耳式主动降噪耳机 长续航",
+          "price": 299.0,
+          "original_price": 379.0,
+          "sales": 24882,
+          "rating": 4.6,
+          "shop": "倍思京东自营旗舰店",
+          "url": "https://search.jd.com/Search?keyword=%E5%80%8D%E6%80%9D%20M2s%20Pro&enc=utf-8",
+          "model": "倍思 M2s Pro",
+          "collected_at": "2026-12-06T23:06:44+08:00",
+          "is_best": false,
+          "delta_pct": 15.4
+        }
+      ],
+      "score": 90.0,
+      "badges": [
+        "性价比之王",
+        "全网低价"
+      ],
+      "reason": "较同款最高报价省 ¥40 · 标价直降 32% · 全网销量 15.7万",
+      "trend": {
+        "points": [
+          {
+            "date": "11-23",
+            "full_date": "2026-11-23",
+            "price": 258.22
+          },
+          {
+            "date": "11-24",
+            "full_date": "2026-11-24",
+            "price": 259.65
+          },
+          {
+            "date": "11-25",
+            "full_date": "2026-11-25",
+            "price": 257.68
+          },
+          {
+            "date": "11-26",
+            "full_date": "2026-11-26",
+            "price": 259.88
+          },
+          {
+            "date": "11-27",
+            "full_date": "2026-11-27",
+            "price": 253.36
+          },
+          {
+            "date": "11-28",
+            "full_date": "2026-11-28",
+            "price": 261.88
+          },
+          {
+            "date": "11-29",
+            "full_date": "2026-11-29",
+            "price": 253.56
+          },
+          {
+            "date": "11-30",
+            "full_date": "2026-11-30",
+            "price": 255.27
+          },
+          {
+            "date": "12-01",
+            "full_date": "2026-12-01",
+            "price": 262.18
+          },
+          {
+            "date": "12-02",
+            "full_date": "2026-12-02",
+            "price": 262.13
+          },
+          {
+            "date": "12-03",
+            "full_date": "2026-12-03",
+            "price": 253.62
+          },
+          {
+            "date": "12-04",
+            "full_date": "2026-12-04",
+            "price": 259.45
+          },
+          {
+            "date": "12-05",
+            "full_date": "2026-12-05",
+            "price": 260.23
+          },
+          {
+            "date": "12-06",
+            "full_date": "2026-12-06",
+            "price": 259.0
+          }
+        ],
+        "change_7d": 2.1,
+        "lowest_14d": 253.36,
+        "advice": "近 7 天上涨 2.1%，建议观望"
+      },
+      "id": "p1"
+    },
+    {
+      "key": "vivo TWS 4 Hi-Fi",
+      "title": "vivo TWS 4 Hi-Fi 版 真无线降噪耳机",
+      "model": "vivo TWS 4 Hi-Fi",
+      "platform": "pdd",
+      "platform_label": "拼多多",
+      "price": 419.0,
+      "highest": 459.0,
+      "original_price": 569.0,
+      "discount_pct": 26.4,
+      "sales": 33980,
+      "rating": 4.6,
+      "shop": "vivo品牌官方店",
+      "url": "https://mobile.yangkeduo.com/search_result.html?search_key=vivo%20TWS%204%20Hi-Fi",
+      "offers": [
+        {
+          "platform": "pdd",
+          "platform_label": "拼多多",
+          "title": "vivo TWS 4 Hi-Fi 版 真无线降噪耳机",
+          "price": 419.0,
+          "original_price": 569.0,
+          "sales": 23905,
+          "rating": 4.6,
+          "shop": "vivo品牌官方店",
+          "url": "https://mobile.yangkeduo.com/search_result.html?search_key=vivo%20TWS%204%20Hi-Fi",
+          "model": "vivo TWS 4 Hi-Fi",
+          "collected_at": "2026-12-06T23:06:44+08:00",
+          "is_best": true,
+          "delta_pct": 0.0
+        },
+        {
+          "platform": "taobao",
+          "platform_label": "淘宝",
+          "title": "vivo TWS 4 Hi-Fi 版 真无线降噪耳机",
+          "price": 429.0,
+          "original_price": 569.0,
+          "sales": 3756,
+          "rating": 4.6,
+          "shop": "vivo官方旗舰店",
+          "url": "https://s.taobao.com/search?q=vivo%20TWS%204%20Hi-Fi",
+          "model": "vivo TWS 4 Hi-Fi",
+          "collected_at": "2026-12-06T23:06:44+08:00",
+          "is_best": false,
+          "delta_pct": 2.4
+        },
+        {
+          "platform": "jd",
+          "platform_label": "京东",
+          "title": "vivo TWS 4 Hi-Fi 版 真无线降噪耳机",
+          "price": 459.0,
+          "original_price": 569.0,
+          "sales": 6319,
+          "rating": 4.7,
+          "shop": "vivo京东自营旗舰店",
+          "url": "https://search.jd.com/Search?keyword=vivo%20TWS%204%20Hi-Fi&enc=utf-8",
+          "model": "vivo TWS 4 Hi-Fi",
+          "collected_at": "2026-12-06T23:06:44+08:00",
+          "is_best": false,
+          "delta_pct": 9.5
+        }
+      ],
+      "score": 82.0,
+      "badges": [
+        "大额优惠"
+      ],
+      "reason": "较同款最高报价省 ¥40 · 标价直降 26% · 全网销量 3.4万",
+      "trend": {
+        "points": [
+          {
+            "date": "11-23",
+            "full_date": "2026-11-23",
+            "price": 413.1
+          },
+          {
+            "date": "11-24",
+            "full_date": "2026-11-24",
+            "price": 414.42
+          },
+          {
+            "date": "11-25",
+            "full_date": "2026-11-25",
+            "price": 408.62
+          },
+          {
+            "date": "11-26",
+            "full_date": "2026-11-26",
+            "price": 418.2
+          },
+          {
+            "date": "11-27",
+            "full_date": "2026-11-27",
+            "price": 424.79
+          },
+          {
+            "date": "11-28",
+            "full_date": "2026-11-28",
+            "price": 419.75
+          },
+          {
+            "date": "11-29",
+            "full_date": "2026-11-29",
+            "price": 413.57
+          },
+          {
+            "date": "11-30",
+            "full_date": "2026-11-30",
+            "price": 426.64
+          },
+          {
+            "date": "12-01",
+            "full_date": "2026-12-01",
+            "price": 423.43
+          },
+          {
+            "date": "12-02",
+            "full_date": "2026-12-02",
+            "price": 423.5
+          },
+          {
+            "date": "12-03",
+            "full_date": "2026-12-03",
+            "price": 417.81
+          },
+          {
+            "date": "12-04",
+            "full_date": "2026-12-04",
+            "price": 413.04
+          },
+          {
+            "date": "12-05",
+            "full_date": "2026-12-05",
+            "price": 426.48
+          },
+          {
+            "date": "12-06",
+            "full_date": "2026-12-06",
+            "price": 419.0
+          }
+        ],
+        "change_7d": 1.3,
+        "lowest_14d": 408.62,
+        "advice": "价格平稳，可按需入手"
+      },
+      "id": "p2"
+    },
+    {
+      "key": "漫步者 NeoBuds Pro 2",
+      "title": "漫步者 NeoBuds Pro 2 圈铁混合降噪耳机",
+      "model": "漫步者 NeoBuds Pro 2",
+      "platform": "pdd",
+      "platform_label": "拼多多",
+      "price": 499.0,
+      "highest": 569.0,
+      "original_price": 699.0,
+      "discount_pct": 28.6,
+      "sales": 58861,
+      "rating": 4.6,
+      "shop": "漫步者品牌官方店",
+      "url": "https://mobile.yangkeduo.com/search_result.html?search_key=%E6%BC%AB%E6%AD%A5%E8%80%85%20NeoBuds%20Pro%202",
+      "offers": [
+        {
+          "platform": "pdd",
+          "platform_label": "拼多多",
+          "title": "漫步者 NeoBuds Pro 2 圈铁混合降噪耳机",
+          "price": 499.0,
+          "original_price": 699.0,
+          "sales": 34177,
+          "rating": 4.6,
+          "shop": "漫步者品牌官方店",
+          "url": "https://mobile.yangkeduo.com/search_result.html?search_key=%E6%BC%AB%E6%AD%A5%E8%80%85%20NeoBuds%20Pro%202",
+          "model": "漫步者 NeoBuds Pro 2",
+          "collected_at": "2026-12-06T23:06:44+08:00",
+          "is_best": true,
+          "delta_pct": 0.0
+        },
+        {
+          "platform": "taobao",
+          "platform_label": "淘宝",
+          "title": "漫步者 NeoBuds Pro 2 圈铁混合降噪耳机",
+          "price": 549.0,
+          "original_price": 699.0,
+          "sales": 8386,
+          "rating": 4.6,
+          "shop": "漫步者官方旗舰店",
+          "url": "https://s.taobao.com/search?q=%E6%BC%AB%E6%AD%A5%E8%80%85%20NeoBuds%20Pro%202",
+          "model": "漫步者 NeoBuds Pro 2",
+          "collected_at": "2026-12-06T23:06:44+08:00",
+          "is_best": false,
+          "delta_pct": 10.0
+        },
+        {
+          "platform": "jd",
+          "platform_label": "京东",
+          "title": "漫步者 NeoBuds Pro 2 圈铁混合降噪耳机",
+          "price": 569.0,
+          "original_price": 699.0,
+          "sales": 16298,
+          "rating": 4.7,
+          "shop": "漫步者京东自营旗舰店",
+          "url": "https://search.jd.com/Search?keyword=%E6%BC%AB%E6%AD%A5%E8%80%85%20NeoBuds%20Pro%202&enc=utf-8",
+          "model": "漫步者 NeoBuds Pro 2",
+          "collected_at": "2026-12-06T23:06:44+08:00",
+          "is_best": false,
+          "delta_pct": 14.0
+        }
+      ],
+      "score": 82.3,
+      "badges": [
+        "大额优惠"
+      ],
+      "reason": "较同款最高报价省 ¥70 · 标价直降 29% · 全网销量 5.9万",
+      "trend": {
+        "points": [
+          {
+            "date": "11-23",
+            "full_date": "2026-11-23",
+            "price": 511.62
+          },
+          {
+            "date": "11-24",
+            "full_date": "2026-11-24",
+            "price": 506.78
+          },
+          {
+            "date": "11-25",
+            "full_date": "2026-11-25",
+            "price": 518.22
+          },
+          {
+            "date": "11-26",
+            "full_date": "2026-11-26",
+            "price": 511.82
+          },
+          {
+            "date": "11-27",
+            "full_date": "2026-11-27",
+            "price": 517.65
+          },
+          {
+            "date": "11-28",
+            "full_date": "2026-11-28",
+            "price": 515.38
+          },
+          {
+            "date": "11-29",
+            "full_date": "2026-11-29",
+            "price": 510.08
+          },
+          {
+            "date": "11-30",
+            "full_date": "2026-11-30",
+            "price": 499.09
+          },
+          {
+            "date": "12-01",
+            "full_date": "2026-12-01",
+            "price": 503.78
+          },
+          {
+            "date": "12-02",
+            "full_date": "2026-12-02",
+            "price": 510.63
+          },
+          {
+            "date": "12-03",
+            "full_date": "2026-12-03",
+            "price": 489.41
+          },
+          {
+            "date": "12-04",
+            "full_date": "2026-12-04",
+            "price": 503.09
+          },
+          {
+            "date": "12-05",
+            "full_date": "2026-12-05",
+            "price": 499.08
+          },
+          {
+            "date": "12-06",
+            "full_date": "2026-12-06",
+            "price": 499.0
+          }
+        ],
+        "change_7d": -2.2,
+        "lowest_14d": 489.41,
+        "advice": "近 7 天下降 2.2%，处于短期低位"
+      },
+      "id": "p3"
+    },
+    {
+      "key": "声阔 Liberty 4 NC",
+      "title": "声阔 Liberty 4 NC 自适应降噪真无线耳机",
+      "model": "声阔 Liberty 4 NC",
+      "platform": "pdd",
+      "platform_label": "拼多多",
+      "price": 549.0,
+      "highest": 609.0,
+      "original_price": 769.0,
+      "discount_pct": 28.6,
+      "sales": 32108,
+      "rating": 4.7,
+      "shop": "声阔品牌官方店",
+      "url": "https://mobile.yangkeduo.com/search_result.html?search_key=%E5%A3%B0%E9%98%94%20Liberty%204%20NC",
+      "offers": [
+        {
+          "platform": "pdd",
+          "platform_label": "拼多多",
+          "title": "声阔 Liberty 4 NC 自适应降噪真无线耳机",
+          "price": 549.0,
+          "original_price": 769.0,
+          "sales": 18213,
+          "rating": 4.7,
+          "shop": "声阔品牌官方店",
+          "url": "https://mobile.yangkeduo.com/search_result.html?search_key=%E5%A3%B0%E9%98%94%20Liberty%204%20NC",
+          "model": "声阔 Liberty 4 NC",
+          "collected_at": "2026-12-06T23:06:44+08:00",
+          "is_best": true,
+          "delta_pct": 0.0
+        },
+        {
+          "platform": "jd",
+          "platform_label": "京东",
+          "title": "声阔 Liberty 4 NC 自适应降噪真无线耳机",
+          "price": 599.0,
+          "original_price": 769.0,
+          "sales": 9130,
+          "rating": 4.8,
+          "shop": "声阔京东自营旗舰店",
+          "url": "https://search.jd.com/Search?keyword=%E5%A3%B0%E9%98%94%20Liberty%204%20NC&enc=utf-8",
+          "model": "声阔 Liberty 4 NC",
+          "collected_at": "2026-12-06T23:06:44+08:00",
+          "is_best": false,
+          "delta_pct": 9.1
+        },
+        {
+          "platform": "taobao",
+          "platform_label": "淘宝",
+          "title": "声阔 Liberty 4 NC 自适应降噪真无线耳机",
+          "price": 609.0,
+          "original_price": 769.0,
+          "sales": 4765,
+          "rating": 4.8,
+          "shop": "声阔官方旗舰店",
+          "url": "https://s.taobao.com/search?q=%E5%A3%B0%E9%98%94%20Liberty%204%20NC",
+          "model": "声阔 Liberty 4 NC",
+          "collected_at": "2026-12-06T23:06:44+08:00",
+          "is_best": false,
+          "delta_pct": 10.9
+        }
+      ],
+      "score": 81.7,
+      "badges": [
+        "大额优惠"
+      ],
+      "reason": "较同款最高报价省 ¥60 · 标价直降 29% · 全网销量 3.2万",
+      "trend": {
+        "points": [
+          {
+            "date": "11-23",
+            "full_date": "2026-11-23",
+            "price": 540.11
+          },
+          {
+            "date": "11-24",
+            "full_date": "2026-11-24",
+            "price": 541.25
+          },
+          {
+            "date": "11-25",
+            "full_date": "2026-11-25",
+            "price": 541.39
+          },
+          {
+            "date": "11-26",
+            "full_date": "2026-11-26",
+            "price": 552.31
+          },
+          {
+            "date": "11-27",
+            "full_date": "2026-11-27",
+            "price": 550.23
+          },
+          {
+            "date": "11-28",
+            "full_date": "2026-11-28",
+            "price": 549.78
+          },
+          {
+            "date": "11-29",
+            "full_date": "2026-11-29",
+            "price": 544.53
+          },
+          {
+            "date": "11-30",
+            "full_date": "2026-11-30",
+            "price": 546.05
+          },
+          {
+            "date": "12-01",
+            "full_date": "2026-12-01",
+            "price": 547.54
+          },
+          {
+            "date": "12-02",
+            "full_date": "2026-12-02",
+            "price": 540.24
+          },
+          {
+            "date": "12-03",
+            "full_date": "2026-12-03",
+            "price": 553.66
+          },
+          {
+            "date": "12-04",
+            "full_date": "2026-12-04",
+            "price": 542.95
+          },
+          {
+            "date": "12-05",
+            "full_date": "2026-12-05",
+            "price": 555.23
+          },
+          {
+            "date": "12-06",
+            "full_date": "2026-12-06",
+            "price": 549.0
+          }
+        ],
+        "change_7d": 0.8,
+        "lowest_14d": 540.11,
+        "advice": "价格平稳，可按需入手"
+      },
+      "id": "p4"
+    },
+    {
+      "key": "小米 Buds 5 Pro",
+      "title": "小米 Buds 5 Pro 入耳式降噪耳机 55dB 深度降噪",
+      "model": "小米 Buds 5 Pro",
+      "platform": "taobao",
+      "platform_label": "淘宝",
+      "price": 669.0,
+      "highest": 719.0,
+      "original_price": 889.0,
+      "discount_pct": 24.7,
+      "sales": 103832,
+      "rating": 4.6,
+      "shop": "小米官方旗舰店",
+      "url": "https://s.taobao.com/search?q=%E5%B0%8F%E7%B1%B3%20Buds%205%20Pro",
+      "offers": [
+        {
+          "platform": "taobao",
+          "platform_label": "淘宝",
+          "title": "小米 Buds 5 Pro 入耳式降噪耳机 55dB 深度降噪",
+          "price": 669.0,
+          "original_price": 889.0,
+          "sales": 9908,
+          "rating": 4.6,
+          "shop": "小米官方旗舰店",
+          "url": "https://s.taobao.com/search?q=%E5%B0%8F%E7%B1%B3%20Buds%205%20Pro",
+          "model": "小米 Buds 5 Pro",
+          "collected_at": "2026-12-06T23:06:44+08:00",
+          "is_best": true,
+          "delta_pct": 0.0
+        },
+        {
+          "platform": "pdd",
+          "platform_label": "拼多多",
+          "title": "小米 Buds 5 Pro 入耳式降噪耳机 55dB 深度降噪",
+          "price": 679.0,
+          "original_price": 889.0,
+          "sales": 71346,
+          "rating": 4.6,
+          "shop": "小米品牌官方店",
+          "url": "https://mobile.yangkeduo.com/search_result.html?search_key=%E5%B0%8F%E7%B1%B3%20Buds%205%20Pro",
+          "model": "小米 Buds 5 Pro",
+          "collected_at": "2026-12-06T23:06:44+08:00",
+          "is_best": false,
+          "delta_pct": 1.5
+        },
+        {
+          "platform": "jd",
+          "platform_label": "京东",
+          "title": "小米 Buds 5 Pro 入耳式降噪耳机 55dB 深度降噪",
+          "price": 719.0,
+          "original_price": 889.0,
+          "sales": 22578,
+          "rating": 4.7,
+          "shop": "小米京东自营旗舰店",
+          "url": "https://search.jd.com/Search?keyword=%E5%B0%8F%E7%B1%B3%20Buds%205%20Pro&enc=utf-8",
+          "model": "小米 Buds 5 Pro",
+          "collected_at": "2026-12-06T23:06:44+08:00",
+          "is_best": false,
+          "delta_pct": 7.5
+        }
+      ],
+      "score": 77.4,
+      "badges": [
+        "大额优惠"
+      ],
+      "reason": "较同款最高报价省 ¥50 · 标价直降 25% · 全网销量 10.4万",
+      "trend": {
+        "points": [
+          {
+            "date": "11-23",
+            "full_date": "2026-11-23",
+            "price": 643.87
+          },
+          {
+            "date": "11-24",
+            "full_date": "2026-11-24",
+            "price": 634.71
+          },
+          {
+            "date": "11-25",
+            "full_date": "2026-11-25",
+            "price": 637.22
+          },
+          {
+            "date": "11-26",
+            "full_date": "2026-11-26",
+            "price": 644.36
+          },
+          {
+            "date": "11-27",
+            "full_date": "2026-11-27",
+            "price": 651.92
+          },
+          {
+            "date": "11-28",
+            "full_date": "2026-11-28",
+            "price": 636.76
+          },
+          {
+            "date": "11-29",
+            "full_date": "2026-11-29",
+            "price": 641.29
+          },
+          {
+            "date": "11-30",
+            "full_date": "2026-11-30",
+            "price": 645.43
+          },
+          {
+            "date": "12-01",
+            "full_date": "2026-12-01",
+            "price": 662.2
+          },
+          {
+            "date": "12-02",
+            "full_date": "2026-12-02",
+            "price": 647.71
+          },
+          {
+            "date": "12-03",
+            "full_date": "2026-12-03",
+            "price": 660.62
+          },
+          {
+            "date": "12-04",
+            "full_date": "2026-12-04",
+            "price": 660.58
+          },
+          {
+            "date": "12-05",
+            "full_date": "2026-12-05",
+            "price": 662.89
+          },
+          {
+            "date": "12-06",
+            "full_date": "2026-12-06",
+            "price": 669.0
+          }
+        ],
+        "change_7d": 4.3,
+        "lowest_14d": 634.71,
+        "advice": "近 7 天上涨 4.3%，建议观望"
+      },
+      "id": "p5"
+    },
+    {
+      "key": "OPPO Enco X3",
+      "title": "OPPO Enco X3 旗舰降噪真无线耳机 丹拿联合调音",
+      "model": "OPPO Enco X3",
+      "platform": "pdd",
+      "platform_label": "拼多多",
+      "price": 719.0,
+      "highest": 819.0,
+      "original_price": 1019.0,
+      "discount_pct": 29.4,
+      "sales": 42903,
+      "rating": 4.7,
+      "shop": "OPPO品牌官方店",
+      "url": "https://mobile.yangkeduo.com/search_result.html?search_key=OPPO%20Enco%20X3",
+      "offers": [
+        {
+          "platform": "pdd",
+          "platform_label": "拼多多",
+          "title": "OPPO Enco X3 旗舰降噪真无线耳机 丹拿联合调音",
+          "price": 719.0,
+          "original_price": 1019.0,
+          "sales": 29140,
+          "rating": 4.7,
+          "shop": "OPPO品牌官方店",
+          "url": "https://mobile.yangkeduo.com/search_result.html?search_key=OPPO%20Enco%20X3",
+          "model": "OPPO Enco X3",
+          "collected_at": "2026-12-06T23:06:44+08:00",
+          "is_best": true,
+          "delta_pct": 0.0
+        },
+        {
+          "platform": "taobao",
+          "platform_label": "淘宝",
+          "title": "OPPO Enco X3 旗舰降噪真无线耳机 丹拿联合调音",
+          "price": 779.0,
+          "original_price": 1019.0,
+          "sales": 6990,
+          "rating": 4.7,
+          "shop": "OPPO官方旗舰店",
+          "url": "https://s.taobao.com/search?q=OPPO%20Enco%20X3",
+          "model": "OPPO Enco X3",
+          "collected_at": "2026-12-06T23:06:44+08:00",
+          "is_best": false,
+          "delta_pct": 8.3
+        },
+        {
+          "platform": "jd",
+          "platform_label": "京东",
+          "title": "OPPO Enco X3 旗舰降噪真无线耳机 丹拿联合调音",
+          "price": 819.0,
+          "original_price": 1019.0,
+          "sales": 6773,
+          "rating": 4.8,
+          "shop": "OPPO京东自营旗舰店",
+          "url": "https://search.jd.com/Search?keyword=OPPO%20Enco%20X3&enc=utf-8",
+          "model": "OPPO Enco X3",
+          "collected_at": "2026-12-06T23:06:44+08:00",
+          "is_best": false,
+          "delta_pct": 13.9
+        }
+      ],
+      "score": 78.4,
+      "badges": [
+        "大额优惠"
+      ],
+      "reason": "较同款最高报价省 ¥100 · 标价直降 29% · 全网销量 4.3万",
+      "trend": {
+        "points": [
+          {
+            "date": "11-23",
+            "full_date": "2026-11-23",
+            "price": 779.41
+          },
+          {
+            "date": "11-24",
+            "full_date": "2026-11-24",
+            "price": 766.99
+          },
+          {
+            "date": "11-25",
+            "full_date": "2026-11-25",
+            "price": 765.0
+          },
+          {
+            "date": "11-26",
+            "full_date": "2026-11-26",
+            "price": 770.67
+          },
+          {
+            "date": "11-27",
+            "full_date": "2026-11-27",
+            "price": 756.79
+          },
+          {
+            "date": "11-28",
+            "full_date": "2026-11-28",
+            "price": 744.67
+          },
+          {
+            "date": "11-29",
+            "full_date": "2026-11-29",
+            "price": 748.01
+          },
+          {
+            "date": "11-30",
+            "full_date": "2026-11-30",
+            "price": 741.17
+          },
+          {
+            "date": "12-01",
+            "full_date": "2026-12-01",
+            "price": 754.64
+          },
+          {
+            "date": "12-02",
+            "full_date": "2026-12-02",
+            "price": 733.54
+          },
+          {
+            "date": "12-03",
+            "full_date": "2026-12-03",
+            "price": 706.63
+          },
+          {
+            "date": "12-04",
+            "full_date": "2026-12-04",
+            "price": 719.02
+          },
+          {
+            "date": "12-05",
+            "full_date": "2026-12-05",
+            "price": 729.43
+          },
+          {
+            "date": "12-06",
+            "full_date": "2026-12-06",
+            "price": 719.0
+          }
+        ],
+        "change_7d": -3.9,
+        "lowest_14d": 706.63,
+        "advice": "近 7 天下降 3.9%，处于短期低位"
+      },
+      "id": "p6"
+    },
+    {
+      "key": "华为 FreeBuds Pro 3",
+      "title": "华为 FreeBuds Pro 3 真无线蓝牙降噪耳机 星闪连接",
+      "model": "华为 FreeBuds Pro 3",
+      "platform": "pdd",
+      "platform_label": "拼多多",
+      "price": 1049.0,
+      "highest": 1099.0,
+      "original_price": 1409.0,
+      "discount_pct": 25.6,
+      "sales": 69364,
+      "rating": 4.8,
+      "shop": "华为品牌官方店",
+      "url": "https://mobile.yangkeduo.com/search_result.html?search_key=%E5%8D%8E%E4%B8%BA%20FreeBuds%20Pro%203",
+      "offers": [
+        {
+          "platform": "pdd",
+          "platform_label": "拼多多",
+          "title": "华为 FreeBuds Pro 3 真无线蓝牙降噪耳机 星闪连接",
+          "price": 1049.0,
+          "original_price": 1409.0,
+          "sales": 39051,
+          "rating": 4.8,
+          "shop": "华为品牌官方店",
+          "url": "https://mobile.yangkeduo.com/search_result.html?search_key=%E5%8D%8E%E4%B8%BA%20FreeBuds%20Pro%203",
+          "model": "华为 FreeBuds Pro 3",
+          "collected_at": "2026-12-06T23:06:44+08:00",
+          "is_best": true,
+          "delta_pct": 0.0
+        },
+        {
+          "platform": "taobao",
+          "platform_label": "淘宝",
+          "title": "华为 FreeBuds Pro 3 真无线蓝牙降噪耳机 星闪连接",
+          "price": 1079.0,
+          "original_price": 1409.0,
+          "sales": 11572,
+          "rating": 4.9,
+          "shop": "华为官方旗舰店",
+          "url": "https://s.taobao.com/search?q=%E5%8D%8E%E4%B8%BA%20FreeBuds%20Pro%203",
+          "model": "华为 FreeBuds Pro 3",
+          "collected_at": "2026-12-06T23:06:44+08:00",
+          "is_best": false,
+          "delta_pct": 2.9
+        },
+        {
+          "platform": "jd",
+          "platform_label": "京东",
+          "title": "华为 FreeBuds Pro 3 真无线蓝牙降噪耳机 星闪连接",
+          "price": 1099.0,
+          "original_price": 1409.0,
+          "sales": 18741,
+          "rating": 4.9,
+          "shop": "华为京东自营旗舰店",
+          "url": "https://search.jd.com/Search?keyword=%E5%8D%8E%E4%B8%BA%20FreeBuds%20Pro%203&enc=utf-8",
+          "model": "华为 FreeBuds Pro 3",
+          "collected_at": "2026-12-06T23:06:44+08:00",
+          "is_best": false,
+          "delta_pct": 4.8
+        }
+      ],
+      "score": 71.4,
+      "badges": [
+        "口碑之选",
+        "大额优惠"
+      ],
+      "reason": "较同款最高报价省 ¥50 · 标价直降 26% · 全网销量 6.9万",
+      "trend": {
+        "points": [
+          {
+            "date": "11-23",
+            "full_date": "2026-11-23",
+            "price": 1053.11
+          },
+          {
+            "date": "11-24",
+            "full_date": "2026-11-24",
+            "price": 1047.4
+          },
+          {
+            "date": "11-25",
+            "full_date": "2026-11-25",
+            "price": 1054.82
+          },
+          {
+            "date": "11-26",
+            "full_date": "2026-11-26",
+            "price": 1039.1
+          },
+          {
+            "date": "11-27",
+            "full_date": "2026-11-27",
+            "price": 1057.46
+          },
+          {
+            "date": "11-28",
+            "full_date": "2026-11-28",
+            "price": 1060.18
+          },
+          {
+            "date": "11-29",
+            "full_date": "2026-11-29",
+            "price": 1073.51
+          },
+          {
+            "date": "11-30",
+            "full_date": "2026-11-30",
+            "price": 1051.32
+          },
+          {
+            "date": "12-01",
+            "full_date": "2026-12-01",
+            "price": 1051.42
+          },
+          {
+            "date": "12-02",
+            "full_date": "2026-12-02",
+            "price": 1056.87
+          },
+          {
+            "date": "12-03",
+            "full_date": "2026-12-03",
+            "price": 1042.18
+          },
+          {
+            "date": "12-04",
+            "full_date": "2026-12-04",
+            "price": 1032.11
+          },
+          {
+            "date": "12-05",
+            "full_date": "2026-12-05",
+            "price": 1065.34
+          },
+          {
+            "date": "12-06",
+            "full_date": "2026-12-06",
+            "price": 1049.0
+          }
+        ],
+        "change_7d": -2.3,
+        "lowest_14d": 1032.11,
+        "advice": "近 7 天下降 2.3%，处于短期低位"
+      },
+      "id": "p7"
+    },
+    {
+      "key": "三星 Galaxy Buds3 Pro",
+      "title": "三星 Galaxy Buds3 Pro 主动降噪真无线耳机",
+      "model": "三星 Galaxy Buds3 Pro",
+      "platform": "pdd",
+      "platform_label": "拼多多",
+      "price": 1209.0,
+      "highest": 1319.0,
+      "original_price": 1659.0,
+      "discount_pct": 27.1,
+      "sales": 34226,
+      "rating": 4.7,
+      "shop": "三星品牌官方店",
+      "url": "https://mobile.yangkeduo.com/search_result.html?search_key=%E4%B8%89%E6%98%9F%20Galaxy%20Buds3%20Pro",
+      "offers": [
+        {
+          "platform": "pdd",
+          "platform_label": "拼多多",
+          "title": "三星 Galaxy Buds3 Pro 主动降噪真无线耳机",
+          "price": 1209.0,
+          "original_price": 1659.0,
+          "sales": 21950,
+          "rating": 4.7,
+          "shop": "三星品牌官方店",
+          "url": "https://mobile.yangkeduo.com/search_result.html?search_key=%E4%B8%89%E6%98%9F%20Galaxy%20Buds3%20Pro",
+          "model": "三星 Galaxy Buds3 Pro",
+          "collected_at": "2026-12-06T23:06:44+08:00",
+          "is_best": true,
+          "delta_pct": 0.0
+        },
+        {
+          "platform": "jd",
+          "platform_label": "京东",
+          "title": "三星 Galaxy Buds3 Pro 主动降噪真无线耳机",
+          "price": 1319.0,
+          "original_price": 1659.0,
+          "sales": 7067,
+          "rating": 4.8,
+          "shop": "三星京东自营旗舰店",
+          "url": "https://search.jd.com/Search?keyword=%E4%B8%89%E6%98%9F%20Galaxy%20Buds3%20Pro&enc=utf-8",
+          "model": "三星 Galaxy Buds3 Pro",
+          "collected_at": "2026-12-06T23:06:44+08:00",
+          "is_best": false,
+          "delta_pct": 9.1
+        },
+        {
+          "platform": "taobao",
+          "platform_label": "淘宝",
+          "title": "三星 Galaxy Buds3 Pro 主动降噪真无线耳机",
+          "price": 1319.0,
+          "original_price": 1659.0,
+          "sales": 5209,
+          "rating": 4.7,
+          "shop": "三星官方旗舰店",
+          "url": "https://s.taobao.com/search?q=%E4%B8%89%E6%98%9F%20Galaxy%20Buds3%20Pro",
+          "model": "三星 Galaxy Buds3 Pro",
+          "collected_at": "2026-12-06T23:06:44+08:00",
+          "is_best": false,
+          "delta_pct": 9.1
+        }
+      ],
+      "score": 64.5,
+      "badges": [
+        "大额优惠"
+      ],
+      "reason": "较同款最高报价省 ¥110 · 标价直降 27% · 全网销量 3.4万",
+      "trend": {
+        "points": [
+          {
+            "date": "11-23",
+            "full_date": "2026-11-23",
+            "price": 1161.02
+          },
+          {
+            "date": "11-24",
+            "full_date": "2026-11-24",
+            "price": 1173.44
+          },
+          {
+            "date": "11-25",
+            "full_date": "2026-11-25",
+            "price": 1168.81
+          },
+          {
+            "date": "11-26",
+            "full_date": "2026-11-26",
+            "price": 1191.58
+          },
+          {
+            "date": "11-27",
+            "full_date": "2026-11-27",
+            "price": 1168.52
+          },
+          {
+            "date": "11-28",
+            "full_date": "2026-11-28",
+            "price": 1192.87
+          },
+          {
+            "date": "11-29",
+            "full_date": "2026-11-29",
+            "price": 1177.33
+          },
+          {
+            "date": "11-30",
+            "full_date": "2026-11-30",
+            "price": 1186.95
+          },
+          {
+            "date": "12-01",
+            "full_date": "2026-12-01",
+            "price": 1189.79
+          },
+          {
+            "date": "12-02",
+            "full_date": "2026-12-02",
+            "price": 1215.31
+          },
+          {
+            "date": "12-03",
+            "full_date": "2026-12-03",
+            "price": 1198.06
+          },
+          {
+            "date": "12-04",
+            "full_date": "2026-12-04",
+            "price": 1189.59
+          },
+          {
+            "date": "12-05",
+            "full_date": "2026-12-05",
+            "price": 1192.27
+          },
+          {
+            "date": "12-06",
+            "full_date": "2026-12-06",
+            "price": 1209.0
+          }
+        ],
+        "change_7d": 2.7,
+        "lowest_14d": 1161.02,
+        "advice": "近 7 天上涨 2.7%，建议观望"
+      },
+      "id": "p8"
+    },
+    {
+      "key": "Apple AirPods Pro 2",
+      "title": "Apple AirPods Pro 2 主动降噪无线蓝牙耳机 USB-C 版",
+      "model": "Apple AirPods Pro 2",
+      "platform": "pdd",
+      "platform_label": "拼多多",
+      "price": 1279.0,
+      "highest": 1399.0,
+      "original_price": 1789.0,
+      "discount_pct": 28.5,
+      "sales": 125135,
+      "rating": 4.8,
+      "shop": "Apple品牌官方店",
+      "url": "https://mobile.yangkeduo.com/search_result.html?search_key=Apple%20AirPods%20Pro%202",
+      "offers": [
+        {
+          "platform": "pdd",
+          "platform_label": "拼多多",
+          "title": "Apple AirPods Pro 2 主动降噪无线蓝牙耳机 USB-C 版",
+          "price": 1279.0,
+          "original_price": 1789.0,
+          "sales": 80470,
+          "rating": 4.8,
+          "shop": "Apple品牌官方店",
+          "url": "https://mobile.yangkeduo.com/search_result.html?search_key=Apple%20AirPods%20Pro%202",
+          "model": "Apple AirPods Pro 2",
+          "collected_at": "2026-12-06T23:06:44+08:00",
+          "is_best": true,
+          "delta_pct": 0.0
+        },
+        {
+          "platform": "taobao",
+          "platform_label": "淘宝",
+          "title": "Apple AirPods Pro 2 主动降噪无线蓝牙耳机 USB-C 版",
+          "price": 1359.0,
+          "original_price": 1789.0,
+          "sales": 19550,
+          "rating": 4.9,
+          "shop": "Apple官方旗舰店",
+          "url": "https://s.taobao.com/search?q=Apple%20AirPods%20Pro%202",
+          "model": "Apple AirPods Pro 2",
+          "collected_at": "2026-12-06T23:06:44+08:00",
+          "is_best": false,
+          "delta_pct": 6.3
+        },
+        {
+          "platform": "jd",
+          "platform_label": "京东",
+          "title": "Apple AirPods Pro 2 主动降噪无线蓝牙耳机 USB-C 版",
+          "price": 1399.0,
+          "original_price": 1789.0,
+          "sales": 25115,
+          "rating": 4.9,
+          "shop": "Apple京东自营旗舰店",
+          "url": "https://search.jd.com/Search?keyword=Apple%20AirPods%20Pro%202&enc=utf-8",
+          "model": "Apple AirPods Pro 2",
+          "collected_at": "2026-12-06T23:06:44+08:00",
+          "is_best": false,
+          "delta_pct": 9.4
+        }
+      ],
+      "score": 68.3,
+      "badges": [
+        "大额优惠"
+      ],
+      "reason": "较同款最高报价省 ¥120 · 标价直降 28% · 全网销量 12.5万",
+      "trend": {
+        "points": [
+          {
+            "date": "11-23",
+            "full_date": "2026-11-23",
+            "price": 1291.59
+          },
+          {
+            "date": "11-24",
+            "full_date": "2026-11-24",
+            "price": 1288.51
+          },
+          {
+            "date": "11-25",
+            "full_date": "2026-11-25",
+            "price": 1288.41
+          },
+          {
+            "date": "11-26",
+            "full_date": "2026-11-26",
+            "price": 1296.08
+          },
+          {
+            "date": "11-27",
+            "full_date": "2026-11-27",
+            "price": 1275.51
+          },
+          {
+            "date": "11-28",
+            "full_date": "2026-11-28",
+            "price": 1262.74
+          },
+          {
+            "date": "11-29",
+            "full_date": "2026-11-29",
+            "price": 1254.28
+          },
+          {
+            "date": "11-30",
+            "full_date": "2026-11-30",
+            "price": 1271.58
+          },
+          {
+            "date": "12-01",
+            "full_date": "2026-12-01",
+            "price": 1281.52
+          },
+          {
+            "date": "12-02",
+            "full_date": "2026-12-02",
+            "price": 1294.75
+          },
+          {
+            "date": "12-03",
+            "full_date": "2026-12-03",
+            "price": 1245.82
+          },
+          {
+            "date": "12-04",
+            "full_date": "2026-12-04",
+            "price": 1250.56
+          },
+          {
+            "date": "12-05",
+            "full_date": "2026-12-05",
+            "price": 1298.95
+          },
+          {
+            "date": "12-06",
+            "full_date": "2026-12-06",
+            "price": 1279.0
+          }
+        ],
+        "change_7d": 2.0,
+        "lowest_14d": 1245.82,
+        "advice": "近 7 天上涨 2.0%，建议观望"
+      },
+      "id": "p9"
+    },
+    {
+      "key": "索尼 WH-1000XM5",
+      "title": "索尼 WH-1000XM5 头戴式无线降噪耳机 旗舰降噪",
+      "model": "索尼 WH-1000XM5",
+      "platform": "pdd",
+      "platform_label": "拼多多",
+      "price": 1769.0,
+      "highest": 1939.0,
+      "original_price": 2429.0,
+      "discount_pct": 27.2,
+      "sales": 55783,
+      "rating": 4.8,
+      "shop": "索尼品牌官方店",
+      "url": "https://mobile.yangkeduo.com/search_result.html?search_key=%E7%B4%A2%E5%B0%BC%20WH-1000XM5",
+      "offers": [
+        {
+          "platform": "pdd",
+          "platform_label": "拼多多",
+          "title": "索尼 WH-1000XM5 头戴式无线降噪耳机 旗舰降噪",
+          "price": 1769.0,
+          "original_price": 2429.0,
+          "sales": 36137,
+          "rating": 4.7,
+          "shop": "索尼品牌官方店",
+          "url": "https://mobile.yangkeduo.com/search_result.html?search_key=%E7%B4%A2%E5%B0%BC%20WH-1000XM5",
+          "model": "索尼 WH-1000XM5",
+          "collected_at": "2026-12-06T23:06:44+08:00",
+          "is_best": true,
+          "delta_pct": 0.0
+        },
+        {
+          "platform": "jd",
+          "platform_label": "京东",
+          "title": "索尼 WH-1000XM5 头戴式无线降噪耳机 旗舰降噪",
+          "price": 1929.0,
+          "original_price": 2429.0,
+          "sales": 12704,
+          "rating": 4.9,
+          "shop": "索尼京东自营旗舰店",
+          "url": "https://search.jd.com/Search?keyword=%E7%B4%A2%E5%B0%BC%20WH-1000XM5&enc=utf-8",
+          "model": "索尼 WH-1000XM5",
+          "collected_at": "2026-12-06T23:06:44+08:00",
+          "is_best": false,
+          "delta_pct": 9.0
+        },
+        {
+          "platform": "taobao",
+          "platform_label": "淘宝",
+          "title": "索尼 WH-1000XM5 头戴式无线降噪耳机 旗舰降噪",
+          "price": 1939.0,
+          "original_price": 2429.0,
+          "sales": 6942,
+          "rating": 4.9,
+          "shop": "索尼官方旗舰店",
+          "url": "https://s.taobao.com/search?q=%E7%B4%A2%E5%B0%BC%20WH-1000XM5",
+          "model": "索尼 WH-1000XM5",
+          "collected_at": "2026-12-06T23:06:44+08:00",
+          "is_best": false,
+          "delta_pct": 9.6
+        }
+      ],
+      "score": 53.5,
+      "badges": [
+        "大额优惠"
+      ],
+      "reason": "较同款最高报价省 ¥170 · 标价直降 27% · 全网销量 5.6万",
+      "trend": {
+        "points": [
+          {
+            "date": "11-23",
+            "full_date": "2026-11-23",
+            "price": 1766.23
+          },
+          {
+            "date": "11-24",
+            "full_date": "2026-11-24",
+            "price": 1768.29
+          },
+          {
+            "date": "11-25",
+            "full_date": "2026-11-25",
+            "price": 1750.76
+          },
+          {
+            "date": "11-26",
+            "full_date": "2026-11-26",
+            "price": 1760.23
+          },
+          {
+            "date": "11-27",
+            "full_date": "2026-11-27",
+            "price": 1765.71
+          },
+          {
+            "date": "11-28",
+            "full_date": "2026-11-28",
+            "price": 1779.16
+          },
+          {
+            "date": "11-29",
+            "full_date": "2026-11-29",
+            "price": 1754.74
+          },
+          {
+            "date": "11-30",
+            "full_date": "2026-11-30",
+            "price": 1762.74
+          },
+          {
+            "date": "12-01",
+            "full_date": "2026-12-01",
+            "price": 1769.48
+          },
+          {
+            "date": "12-02",
+            "full_date": "2026-12-02",
+            "price": 1780.59
+          },
+          {
+            "date": "12-03",
+            "full_date": "2026-12-03",
+            "price": 1765.37
+          },
+          {
+            "date": "12-04",
+            "full_date": "2026-12-04",
+            "price": 1732.39
+          },
+          {
+            "date": "12-05",
+            "full_date": "2026-12-05",
+            "price": 1754.72
+          },
+          {
+            "date": "12-06",
+            "full_date": "2026-12-06",
+            "price": 1769.0
+          }
+        ],
+        "change_7d": 0.8,
+        "lowest_14d": 1732.39,
+        "advice": "价格平稳，可按需入手"
+      },
+      "id": "p10"
+    }
+  ],
+  "platform_trend": [
+    {
+      "date": "11-23",
+      "full_date": "2026-11-23",
+      "jd": 928.72,
+      "taobao": 900.54,
+      "pdd": 852.29
+    },
+    {
+      "date": "11-24",
+      "full_date": "2026-11-24",
+      "jd": 930.08,
+      "taobao": 896.63,
+      "pdd": 851.76
+    },
+    {
+      "date": "11-25",
+      "full_date": "2026-11-25",
+      "jd": 933.4,
+      "taobao": 899.39,
+      "pdd": 849.31
+    },
+    {
+      "date": "11-26",
+      "full_date": "2026-11-26",
+      "jd": 927.72,
+      "taobao": 901.82,
+      "pdd": 856.44
+    },
+    {
+      "date": "11-27",
+      "full_date": "2026-11-27",
+      "jd": 930.08,
+      "taobao": 897.81,
+      "pdd": 849.11
+    },
+    {
+      "date": "11-28",
+      "full_date": "2026-11-28",
+      "jd": 932.74,
+      "taobao": 899.78,
+      "pdd": 848.38
+    },
+    {
+      "date": "11-29",
+      "full_date": "2026-11-29",
+      "jd": 925.34,
+      "taobao": 898.83,
+      "pdd": 843.13
+    },
+    {
+      "date": "11-30",
+      "full_date": "2026-11-30",
+      "jd": 931.24,
+      "taobao": 896.96,
+      "pdd": 844.57
+    },
+    {
+      "date": "12-01",
+      "full_date": "2026-12-01",
+      "jd": 923.83,
+      "taobao": 901.35,
+      "pdd": 847.25
+    },
+    {
+      "date": "12-02",
+      "full_date": "2026-12-02",
+      "jd": 923.06,
+      "taobao": 896.66,
+      "pdd": 851.83
+    },
+    {
+      "date": "12-03",
+      "full_date": "2026-12-03",
+      "jd": 914.95,
+      "taobao": 894.77,
+      "pdd": 834.48
+    },
+    {
+      "date": "12-04",
+      "full_date": "2026-12-04",
+      "jd": 907.6,
+      "taobao": 893.84,
+      "pdd": 831.94
+    },
+    {
+      "date": "12-05",
+      "full_date": "2026-12-05",
+      "jd": 922.56,
+      "taobao": 907.98,
+      "pdd": 845.29
+    },
+    {
+      "date": "12-06",
+      "full_date": "2026-12-06",
+      "jd": 921.0,
+      "taobao": 902.0,
+      "pdd": 843.0
+    }
+  ],
+  "platforms": [
+    {
+      "key": "jd",
+      "label": "京东",
+      "count": 10
+    },
+    {
+      "key": "taobao",
+      "label": "淘宝",
+      "count": 10
+    },
+    {
+      "key": "pdd",
+      "label": "拼多多",
+      "count": 10
+    }
+  ],
+  "logs": [
+    {
+      "step": "采集 · 演示数据",
+      "detail": "返回 30 条报价",
+      "ms": 0.6,
+      "status": "ok"
+    },
+    {
+      "step": "采集汇总",
+      "detail": "无线降噪耳机 共 30 条报价（京东 10 / 淘宝 10 / 拼多多 10）",
+      "ms": 0.6,
+      "status": "ok"
+    },
+    {
+      "step": "清洗",
+      "detail": "规范化 30 条，剔除 0 条无效价格/标题",
+      "ms": 0.3,
+      "status": "ok"
+    },
+    {
+      "step": "去重聚合",
+      "detail": "30 条报价 → 10 个跨平台商品组（合并同款 20 条，站内重复 0 条）",
+      "ms": 1.5,
+      "status": "ok"
+    },
+    {
+      "step": "趋势",
+      "detail": "写入 30 条快照，生成 14 天价格序列",
+      "ms": 2.3,
+      "status": "ok"
+    },
+    {
+      "step": "评分推荐",
+      "detail": "完成性价比打分、标签与买入时机判断",
+      "ms": 0.4,
+      "status": "ok"
+    },
+    {
+      "step": "完成",
+      "detail": "输出 10 个商品组，耗时 5.2 ms",
+      "ms": 5.2,
+      "status": "ok"
+    }
+  ],
+  "note": "演示数据由本地确定性生成器产生，用于展示采集、清洗、比价与推荐链路，不代表真实市场价格。"
+}

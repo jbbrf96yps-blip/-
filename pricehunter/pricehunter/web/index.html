@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PriceLens · 电商价格雷达</title>
+  <meta name="description" content="跨平台电商商品价格采集与对比：京东、淘宝、拼多多价格、销量、店铺评分、趋势与性价比推荐。" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Cpath d='M18 26h28l-2 20a4 4 0 0 1-4 3H24a4 4 0 0 1-4-3l-2-20Z' fill='none' stroke='white' stroke-width='4'/%3E%3Cpath d='M26 26v-4a6 6 0 0 1 12 0v4' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="page">
+    <section class="hero">
+      <header class="topbar">
+        <div class="brand">
+          <span class="logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 7h16l-1.6 12.2a2 2 0 0 1-2 1.8H7.6a2 2 0 0 1-2-1.8L4 7Z"/>
+              <path d="M9 7V5a3 3 0 0 1 6 0v2"/>
+            </svg>
+          </span>
+          <span class="brand-name">PriceLens</span>
+          <span class="brand-sub">电商价格雷达</span>
+        </div>
+        <div class="top-meta">
+          <span class="live-dot"></span>
+          <span>本地运行</span>
+          <span class="sep">/</span>
+          <span>v1.0</span>
+        </div>
+      </header>
+
+      <div class="hero-body">
+        <p class="eyebrow">CROSS-PLATFORM PRICE INTELLIGENCE</p>
+        <h1>一次搜索，<span>比遍三大平台</span></h1>
+        <p class="lede">
+          自动采集京东、淘宝、拼多多的商品价格、销量与店铺评分，
+          完成清洗去重、跨平台同款聚合、性价比评分与价格趋势分析。
+        </p>
+
+        <form class="search-panel" id="search-form" autocomplete="off">
+          <div class="search-row">
+            <label class="input-wrap" for="keyword">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="m20 20-3.2-3.2"></path>
+              </svg>
+              <input
+                id="keyword"
+                name="keyword"
+                type="text"
+                value="无线降噪耳机"
+                maxlength="40"
+                placeholder="输入商品关键词，例如：无线降噪耳机"
+                aria-label="商品关键词"
+              />
+              <span class="enter-hint">Enter</span>
+            </label>
+            <label class="select-wrap">
+              <select id="provider" aria-label="数据源">
+                <option value="demo">演示数据（推荐）</option>
+                <option value="jd">京东实时</option>
+                <option value="real">全部真实平台</option>
+              </select>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </label>
+            <button class="primary-btn" id="run-btn" type="submit">
+              <span class="btn-label">开始采集</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"></path>
+                <path d="m13 6 6 6-6 6"></path>
+              </svg>
+            </button>
+          </div>
+          <div class="search-foot">
+            <div class="chips">
+              <span class="chips-label">试试</span>
+              <button type="button" class="chip" data-q="无线降噪耳机">无线降噪耳机</button>
+              <button type="button" class="chip" data-q="智能手机">智能手机</button>
+              <button type="button" class="chip" data-q="机械键盘">机械键盘</button>
+              <button type="button" class="chip" data-q="运动鞋">运动鞋</button>
+            </div>
+            <code class="api-hint">GET /api/search</code>
+          </div>
+        </form>
+      </div>
+
+      <div class="hero-glow" aria-hidden="true"></div>
+    </section>
+
+    <main class="main">
+      <div id="notice" class="notice" hidden></div>
+
+      <div id="loading" class="loading" hidden>
+        <div class="loading-top">
+          <span class="spinner"></span>
+          <div>
+            <strong>正在运行采集脚本</strong>
+            <p>依次执行：适配器请求 → 清洗 → 去重聚合 → 评分 → 趋势分析</p>
+          </div>
+        </div>
+        <div class="loading-bar"><i></i></div>
+      </div>
+
+      <section id="result" class="dashboard" hidden>
+        <div class="runbar">
+          <div class="run-meta">
+            <span class="query-pill"><em>关键词</em><b id="meta-query">—</b></span>
+            <span><em>数据源</em><b id="meta-provider">—</b></span>
+            <span><em>运行时间</em><b id="meta-time">—</b></span>
+            <span><em>耗时</em><b id="meta-elapsed">—</b></span>
+          </div>
+          <button type="button" class="ghost-btn" id="toggle-log" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <path d="m5 7 4 5-4 5"></path><path d="M12 17h7"></path>
+            </svg>
+            运行日志 <span id="log-steps">0 步</span>
+          </button>
+        </div>
+
+        <div id="runlog" class="runlog" hidden></div>
+
+        <div class="kpis" id="kpis"></div>
+
+        <div class="section-head">
+          <div>
+            <h2>性价比推荐</h2>
+            <p>综合价格、销量、店铺评分与折扣力度计算，优先展示综合最优解</p>
+          </div>
+          <span class="section-tag">VALUE PICKS</span>
+        </div>
+        <div class="picks" id="picks"></div>
+
+        <div class="charts">
+          <article class="card chart-card">
+            <div class="card-head">
+              <div>
+                <h3>价格 × 销量 性价比矩阵</h3>
+                <p>越靠左上代表价格更低、销量更高</p>
+              </div>
+              <div class="legend">
+                <span><i style="--c:#e5484d"></i>京东</span>
+                <span><i style="--c:#f76b15"></i>淘宝</span>
+                <span><i style="--c:#e93d82"></i>拼多多</span>
+              </div>
+            </div>
+            <div class="chart" id="scatter-chart"></div>
+          </article>
+
+          <article class="card chart-card">
+            <div class="card-head">
+              <div>
+                <h3>平台价格趋势</h3>
+                <p>近 14 天各平台日均价</p>
+              </div>
+              <span class="trend-badge">14D</span>
+            </div>
+            <div class="chart" id="trend-chart"></div>
+          </article>
+        </div>
+
+        <article class="card table-card">
+          <div class="card-head table-head">
+            <div>
+              <h3>商品横向对比</h3>
+              <p id="table-sub">按最低价升序，点击表头可重新排序</p>
+            </div>
+            <button type="button" class="ghost-btn" id="export-json">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path>
+              </svg>
+              导出 JSON
+            </button>
+          </div>
+          <div class="table-wrap">
+            <table class="compare-table" id="compare-table">
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </article>
+
+        <p class="disclaimer" id="note"></p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>PriceLens · 电商商品价格自动化采集与对比工具</span>
+      <span>仅用于学习与技术演示，请遵守目标平台 robots 协议与服务条款</span>
+    </footer>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

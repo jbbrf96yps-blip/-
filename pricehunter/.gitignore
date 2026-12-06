@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+data/history.json
+data/*.tmp
+.secrets/
+.DS_Store
